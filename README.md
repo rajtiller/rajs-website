@@ -13,8 +13,8 @@ site's own address, so they keep working if the address changes.
 | `monikers` | `monikers-v2` | `public/` as it is |
 | `three-rings` | `three-rings` | `index.html` and the cards PDF |
 | `triangle` | `triangle-games` with `docs/triangle-phone-fix.patch` | `vite build --base=./` |
-| `borders` | `BORDERS-PUZZLE`, branch `phone` (not on GitHub yet) | `vite build --base=./` |
-| `square-of-squares` | `square-of-squares-puzzle`, branch `phone` (not on GitHub yet) | `vite build --base=./` |
+| `borders` | `BORDERS-PUZZLE`, branch `phone` | `vite build --base=./` |
+| `square-of-squares` | `square-of-squares-puzzle`, branch `phone` | `vite build --base=./` |
 
 ## Run it
 
