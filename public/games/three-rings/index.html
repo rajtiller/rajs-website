@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three rings judge</title>
+<meta name="claude:search" content="A judge's helper and card set for a Venn diagram party deduction game like Things in Rings. Deal secret categories, look up any of 144 objects to see which region it belongs in, and read the rules. Lists 38 categories with how many objects fit each one. Pink page with three large coloured rings.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd3de,#2b1031);--ink:light-dark(#2b1031,#ffe9ef);--pan:light-dark(#fff,#401c48);--a:light-dark(#2446d8,#8fa4ff);--b:light-dark(#d92f12,#ff7d63);--c:light-dark(#b37a00,#ffc933);--ln:light-dark(#2b103140,#ffe9ef40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+section,header{max-width:1140px;margin:auto;padding:28px max(4vw,16px)}
+.white{background:var(--pan)}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}h2{font-size:30px;line-height:1.1;margin:0 0 14px}h3{margin:18px 0 6px;font-size:19px}
+p{max-width:68ch;margin:0 0 12px}
+#play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-top:0}
+@media(max-width:680px){#play{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;display:block}svg text{font:700 18px Rubik,sans-serif;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}svg .hit{font-size:23px;font-weight:800}
+label{display:block;font-weight:500;margin-bottom:12px}
+select,input,button{font:500 16px Rubik,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:6px 12px}
+select,input{width:100%;display:block;margin-top:4px}
+button{cursor:pointer}#deal{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.row label{flex:1 1 130px;margin:0}
+#ans{min-height:3em;font-weight:700;font-size:18px}
+#cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 36px}
+.cat{padding:9px 0;border-bottom:1px solid var(--ln)}.cat small{display:block;font-size:14px}
+.bar{height:7px;border-radius:4px;background:var(--ln);margin-top:6px}.bar i{display:block;height:100%;border-radius:4px;background:var(--k)}
+#objs{columns:150px;padding:0;list-style:none;margin:0}li{margin-bottom:4px}
+</style></head><body>
+<header><h1>Three rings</h1><p>The judge keeps this screen. Deal the secret categories, put the three clue cards on the table, then look up each card as it is played. <a href="three-rings-cards.pdf" style="color:inherit;font-weight:700">Print the cards (PDF)</a></p></header>
+<section id="play"><div id="venn"></div><div>
+<div class="row"><label>Rings<select id="rings"><option value="3">Three</option><option value="2">Two (easier)</option></select></label><label>Categories<select id="level"><option value="1">Easy</option><option value="2" selected>Up to medium</option><option value="3">All</option></select></label></div>
+<div class="row"><button id="deal">Deal new round</button><button id="hide">Hide categories</button></div>
+<div id="picks"></div>
+<label>Look up a played card<input id="q" list="names" autocomplete="off" placeholder="Type an object, such as Teapot"></label><datalist id="names"></datalist>
+<div id="ans" aria-live="polite"></div></div></section>
+<div class="white"><section><h2>How to play</h2>
+<ol><li>Lay out three overlapping rings. One player is the judge and knows each ring's secret category. Everyone else gets five object cards.</li><li>The judge places three clue cards where they belong.</li><li>On your turn, put a card in one of the eight regions. Outside all the rings counts as a region.</li><li>If you're right, the card stays and you go again.</li><li>If you're wrong, the judge moves it to the right region, you draw a card, and your turn ends.</li><li>The first player with no cards left wins.</li></ol>
+<h3>House rules that make it easier to work out</h3>
+<ul><li>Let guessers read the category list below. They then narrow down known options instead of guessing at anything.</li><li>Tell everyone that one ring is about the word, one about the physical object and one about everyday life.</li><li>Start new players with two rings.</li><li>The judge's lookup is final, so nobody argues mid-round.</li></ul></section></div>
+<section><h2>38 categories</h2><p>Each bar shows how many of the 144 objects fit.</p><div id="cats"></div></section>
+<div class="white"><section><h2>144 objects</h2><ul id="objs"></ul></section></div>
+<script>{
+// word:syllables:tags
+const RAW=`Dog:1:NZCX Cat:1:NZC Horse:1:NZCXHO Elephant:3:NZCXHO Spider:2:NZCSOQ Butterfly:3:NZCSOQ Shark:1:NCXHO Penguin:2:NZCXO Frog:1:NZCSO Chicken:2:NZCFO Cow:1:NZCXHO Owl:1:NZCXO Ant:1:NZCSOQ Snake:1:NCO Turtle:2:NZCO Bee:1:NZCSOQ
+Tree:1:NCHO Cactus:2:NCO Rose:1:NCSOQ Rock:1:NCSO Feather:2:NCSOQ Leaf:1:NCSOQ Seashell:2:NCSO Mushroom:2:NCSFKQ Grass:1:NCOQ Ruby:2:NCSX Pumpkin:2:NCF Apple:2:NCSFK Banana:3:NCSFKQ Carrot:2:NCSFK Potato:3:NCSFK Lemon:2:NCSFK Strawberry:3:NCSFKQ Onion:2:NCSFK Egg:1:NCSFK Pineapple:3:NCSFK Corn:1:NCSFK Coconut:3:NCSF Tomato:3:NCSFKQ Peanut:2:NCSFK Watermelon:4:NCFK
+Pizza:2:FKC Bread:1:SFKCQV Cheese:1:SFKCV Cookie:2:SFKC Sandwich:2:SFKCQ Honey:2:SFKC Pancake:2:SFKCQ Coffee:2:SFKCV Popcorn:2:SFKCQ Noodles:2:SFKCQ Butter:2:SFKCQV Burger:2:SFKQ Waffle:2:SFKCQ
+Spoon:1:SMKTCVB Fork:1:SMKTCVB Knife:1:SMKTCVB Plate:1:KCV Mug:1:SKTCVB Teapot:2:SKTCB Toaster:2:MEKV Fridge:1:HMEKXVB Microwave:3:MEKVB Blender:2:MEKB Dishwasher:3:MEKXB Bowl:1:SKCV Bottle:2:SKTCV Whisk:1:SMKTCB Napkin:2:SKTCVQ Apron:2:SKCQ
+Chair:1:ZCV Table:2:ZCVX Bed:1:ZCVX Pillow:2:CVQ Blanket:2:CV Lightbulb:2:SMEV Sofa:2:ZCVXH Door:1:MCVB Window:2:CV Mirror:2:CV Hourglass:3:SC Candle:2:SCV Toothbrush:2:STCVB Soap:1:STCV Towel:2:CVT Curtain:2:CV Broom:1:TCVB Heater:2:ME Television:4:MEXV Remote:2:SETV Key:1:SMTCV
+Shoe:1:SCV Sock:1:SCVQ Hat:1:CVQ Glove:1:SCVQ Scarf:1:SCVQ Shirt:1:SCVQ Belt:1:SMCV Necklace:2:SMC Crown:1:MCX Glasses:2:SMCV
+Hammer:2:SMTCVB Scissors:2:SMTCVB Pencil:2:STCV Book:1:STCV Ladder:2:MC Umbrella:3:MTCVBO Wallet:2:STCV Bucket:2:CVB Shovel:2:MTCBO Needle:2:SMTCV Screwdriver:3:SMTCVB Stapler:2:SMT Coin:1:SMTCV Envelope:3:SCVQ Laptop:2:MEXV Phone:1:SMETXV Drone:1:MEXJ Flashlight:2:SMETV Drill:1:METB
+Guitar:2:MTCXJ Piano:3:HMZCXJ Trumpet:2:MTCXJ Violin:3:MTCXJ Football:2:TCJO Kite:1:CJO Balloon:2:SJQ Skateboard:2:MZJO Trampoline:3:MZXJOH Puzzle:2:CJ Dice:1:STCJ Robot:2:MEZXJ Frisbee:2:TJO Tent:1:MCJO
+Car:1:HMEZXOB Bicycle:3:MZXJO Bus:1:HMEZXO Airplane:2:HMEZXO Boat:1:HCXO Tractor:2:HMEZXO Helicopter:4:HMEXO Motorcycle:4:HMEZXO Wheelbarrow:3:MZCOB Mailbox:2:MO`;
+const OBJ=RAW.split(/\s+/).map(s=>{const[w,y,t]=s.split(':');return{w,y:+y,t}});
+const U=o=>o.w.toUpperCase(),cnt=(s,r)=>(s.match(r)||[]).length,T=c=>o=>o.t.includes(c),has=l=>o=>U(o).includes(l);
+// [id, family, difficulty, label, judge's note, test]
+const CATS=[
+['w1','Word',1,'Starts with A to M','First half of the alphabet',o=>U(o)[0]<='M'],
+['w2','Word',1,'Has 5 letters or fewer','',o=>o.w.length<=5],
+['w3','Word',1,'Has 7 letters or more','',o=>o.w.length>=7],
+['w4','Word',1,'Contains the letter A','Anywhere in the word',has('A')],
+['w5','Word',1,'Contains the letter E','Anywhere in the word',has('E')],
+['w6','Word',1,'Contains the letter O','Anywhere in the word',has('O')],
+['w7','Word',1,'Ends in a vowel','A, E, I, O or U. Y does not count',o=>/[AEIOU]$/.test(U(o))],
+['w8','Word',1,'Has one syllable','',o=>o.y===1],
+['w9','Word',2,'Contains the letter R','Anywhere in the word',has('R')],
+['w10','Word',2,'Contains the letter T','Anywhere in the word',has('T')],
+['w11','Word',2,'Contains the letter L','Anywhere in the word',has('L')],
+['w12','Word',2,'Contains the letter N','Anywhere in the word',has('N')],
+['w13','Word',2,'Has a double letter','The same letter twice in a row, like the TT in Bottle',o=>/(.)\1/.test(U(o))],
+['w14','Word',2,'Starts with two consonants','Y counts as a consonant',o=>/^[^AEIOU]{2}/.test(U(o))],
+['w15','Word',2,'Has two vowels side by side','Like the OA in Boat. Y does not count',o=>/[AEIOU]{2}/.test(U(o))],
+['w16','Word',2,'Has an even number of letters','',o=>o.w.length%2===0],
+['w17','Word',2,'Has exactly two syllables','',o=>o.y===2],
+['w18','Word',2,'Ends with a letter from A to M','First half of the alphabet',o=>U(o).at(-1)<='M'],
+['w19','Word',3,'Uses some letter more than once','Side by side or apart',o=>new Set(U(o)).size<o.w.length],
+['w20','Word',3,'Has exactly two vowels','Count every A, E, I, O, U. Y does not count',o=>cnt(U(o),/[AEIOU]/g)===2],
+['w21','Word',3,'Last letter comes before the first letter in the alphabet','Like Pizza: A comes before P',o=>U(o).at(-1)<U(o)[0]],
+['w22','Word',3,'Second letter is a vowel','Y does not count',o=>/^.[AEIOU]/.test(U(o))],
+['p1','Physical',1,'Fits inside a shoebox','Folded is fine',T('S')],
+['p2','Physical',1,'Found in nature','People did not make it',T('N')],
+['p3','Physical',1,'Needs a plug or a battery','',T('E')],
+['p4','Physical',1,'Has legs or wheels','Two or more',T('Z')],
+['p5','Physical',2,'Has metal in it','The ordinary version of it',T('M')],
+['p6','Physical',2,'Squashes or scrunches in one hand','',T('Q')],
+['p7','Physical',2,'Has a handle','',T('B')],
+['p8','Physical',2,'Weighs more than an adult','A full-size, ordinary one',T('H')],
+['l1','Everyday life',1,'Sold in the food aisles','Groceries, fresh or packaged',T('F')],
+['l2','Everyday life',1,'Usually found outdoors','',T('O')],
+['l3','Everyday life',1,'Kept in the kitchen','',T('K')],
+['l4','Everyday life',1,'Made for fun','Toys, games, sport, music, camping',T('J')],
+['l5','Everyday life',2,'Held in your hand while you use it','Food does not count',T('T')],
+['l6','Everyday life',2,'Costs more than $200','A typical new one',T('X')],
+['l7','Everyday life',2,'In almost every home','Fresh fruit and vegetables do not count',T('V')],
+['l8','Everyday life',3,'Already existed in the year 1800','',T('C')],
+].map(([id,f,d,n,h,t])=>({id,f,d,n,h,t}));
+const FAM=['Word','Physical','Everyday life'];
+const mask=(o,cs)=>cs.reduce((m,c,i)=>m|(c.t(o)?1<<i:0),0);
+const spread=cs=>{const k=Array(1<<cs.length).fill(0);OBJ.forEach(o=>k[mask(o,cs)]++);return k};
+
+const $=i=>document.getElementById(i),col=['var(--a)','var(--b)','var(--c)'];
+const C3=[[185,140],[315,140],[250,245]];
+const P3={0:[62,335],1:[128,112],2:[372,112],4:[250,315],3:[250,92],5:[176,212],6:[324,212],7:[250,172]};
+const P2={0:[62,335],1:[128,175],2:[372,175],3:[250,175]};
+let st={n:3,level:2,ids:['w4','p1','l2'],clues:[],hit:'',hidden:false};
+const cs=()=>st.ids.slice(0,st.n).map(i=>CATS.find(c=>c.id===i));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const find=w=>OBJ.find(o=>o.w.toLowerCase()===w.trim().toLowerCase());
+const clues=()=>{const by={};OBJ.forEach(o=>(by[mask(o,cs())]??=[]).push(o.w));
+ st.clues=Object.keys(by).filter(k=>k!=='0').sort(()=>Math.random()-.5).slice(0,3).map(k=>rnd(by[k]));st.hit=''};
+const deal=()=>{let p,t=0;do{p=FAM.map(f=>rnd(CATS.filter(c=>c.f===f&&c.d<=st.level)));if(st.n===2)p=[p[0],rnd([p[1],p[2]]),p[2]]}while(Math.min(...spread(p.slice(0,st.n)))<2&&++t<5000);st.ids=p.map(c=>c.id);clues()};
+const save=()=>{try{localStorage.setItem('rings',JSON.stringify(st))}catch{}};
+const draw=()=>{
+ const c=cs(),P=st.n===3?P3:P2,pos=st.n===3?C3:[[185,175],[315,175]],h=find(st.hit),hm=h?mask(h,c):-1;
+ const tx=(w,m,k)=>`<text class="${k}" x="${P[m][0]}" y="${P[m][1]}">${w}</text>`;
+ $('venn').innerHTML=`<svg viewBox="0 0 500 370" role="img" aria-label="Venn diagram with the clue cards placed">${pos.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="112" style="fill:${col[i]};stroke:${col[i]}" fill-opacity=".22" stroke-width="9"/>`).join('')}${st.clues.map(w=>{const m=mask(find(w),c);return m===hm?'':tx(w,m,'')}).join('')}${h?tx(h.w,hm,'hit'):''}</svg>`;
+ $('picks').innerHTML=c.map((x,i)=>`<label style="color:${col[i]}">${['Blue','Red','Yellow'][i]} ring${st.hidden?'<select disabled><option>Hidden</option></select>':`<select id="r${i}" data-i="${i}">${FAM.map(f=>`<optgroup label="${f}">${CATS.filter(k=>k.f===f).map(k=>`<option value="${k.id}"${k===x?' selected':''}>${k.n}</option>`).join('')}</optgroup>`).join('')}</select>`}</label>`).join('');
+ $('hide').textContent=st.hidden?'Show categories':'Hide categories';$('rings').value=st.n;$('level').value=st.level;
+ const inn=['blue','red','yellow'].filter((_,i)=>hm>0&&hm>>i&1);
+ $('ans').textContent=h?`${h.w}: ${hm===0?'outside all the rings':inn.length===st.n&&st.n===3?'the centre, inside all three rings':inn.length===1?'only in the '+inn[0]+' ring':'where '+inn.join(' and ')+' overlap'}.`:st.hit?'That object is not in the set.':'Clue cards: '+st.clues.join(', ')+'.';
+ save()};
+$('names').innerHTML=OBJ.map(o=>`<option value="${o.w}">`).join('');
+$('objs').innerHTML=OBJ.map(o=>o.w).sort().map(w=>`<li>${w}</li>`).join('');
+$('cats').innerHTML=FAM.map((f,i)=>`<div style="--k:${col[i]}"><h3>${f}</h3>${CATS.filter(c=>c.f===f).map(c=>{const n=OBJ.filter(c.t).length;return`<div class="cat">${c.n} (${n})${c.h?`<small>${c.h}</small>`:''}<div class="bar"><i style="width:${n/1.44}%"></i></div></div>`}).join('')}</div>`).join('');
+$('deal').onclick=()=>{deal();$('q').value='';draw()};
+$('hide').onclick=()=>{st.hidden=!st.hidden;draw()};
+$('rings').onchange=e=>{st.n=+e.target.value;deal();$('q').value='';draw()};
+$('level').onchange=e=>{st.level=+e.target.value;deal();$('q').value='';draw()};
+$('picks').onchange=e=>{st.ids[e.target.dataset.i]=e.target.value;clues();$('q').value='';draw()};
+$('q').oninput=e=>{st.hit=e.target.value;draw()};
+const start=d=>{let s=d;if(!s?.ids)try{s=JSON.parse(localStorage.getItem('rings'))}catch{}
+ if(s?.ids?.every(i=>CATS.some(c=>c.id===i))&&s.clues?.every(find))st=s;else clues();$('q').value=st.hit;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

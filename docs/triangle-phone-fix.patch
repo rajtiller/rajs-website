@@ -1,0 +1,55 @@
+diff --git a/index.html b/index.html
+index 7ee909d..951fb20 100644
+--- a/index.html
++++ b/index.html
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>triangle_game</title>
++    <title>Triangle Game</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/src/App.tsx b/src/App.tsx
+index 745d876..9c68ec4 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -5,7 +5,7 @@ import TriangleGame from "./games/TriangleGame/TriangleGame";
+ type GameType = "triangle" | null;
+ 
+ function App() {
+-  const [selectedGame, setSelectedGame] = useState<GameType>(null);
++  const [selectedGame, setSelectedGame] = useState<GameType>("triangle");
+ 
+   const games = [{ id: "triangle" as const, name: "Triangle Game" }];
+ 
+@@ -25,6 +25,7 @@ function App() {
+ 
+   return (
+     <div className="app">
++      {games.length > 1 && (
+       <div className="game-selector">
+         <select
+           value={selectedGame || ""}
+@@ -39,6 +40,7 @@ function App() {
+           ))}
+         </select>
+       </div>
++      )}
+       {renderGame()}
+     </div>
+   );
+diff --git a/src/games/TriangleGame/TriangleGame.tsx b/src/games/TriangleGame/TriangleGame.tsx
+index f28631d..b480475 100644
+--- a/src/games/TriangleGame/TriangleGame.tsx
++++ b/src/games/TriangleGame/TriangleGame.tsx
+@@ -142,7 +142,7 @@ function TriangleGame() {
+         <button onClick={resetGame}>Reset Game</button>
+       </div>
+ 
+-      <svg width="600" height="500">
++      <svg viewBox="40 20 520 460" style={{ width: "min(600px, 100%)", height: "auto" }}>
+         {possibleEdges.map((edge, idx) => {
+           const existing = edgeExists(edge.v1, edge.v2);
+           if (existing) return null;
