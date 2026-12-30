@@ -49,6 +49,20 @@ const ART: Record<string, ReactNode> = {
       <path d="M62 56h116" stroke="#ffd54a" strokeWidth="6" strokeLinecap="round" />
     </>
   ),
+  'arrow-bluff': (
+    <g fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <g transform="rotate(-10 76 62)">
+        <rect x="52" y="28" width="48" height="66" rx="6" fill="#1e90e0" strokeWidth="2.5" />
+        <path d="M88 61H64M72 52l-9 9 9 9" />
+      </g>
+      <g transform="rotate(10 164 62)">
+        <rect x="140" y="28" width="48" height="66" rx="6" fill="#e02048" strokeWidth="2.5" />
+        <path d="M152 61h24M168 52l9 9-9 9" />
+      </g>
+      <rect x="96" y="22" width="48" height="66" rx="6" fill="#7a3cf0" strokeWidth="2.5" />
+      <path d="M108 55h24M114 48l-7 7 7 7M126 48l7 7-7 7" />
+    </g>
+  ),
   'three-rings': (
     <g fill="#fff" fillOpacity=".14" stroke="#fff" strokeWidth="5">
       <circle cx="101" cy="48" r="30" />
