@@ -1,6 +1,6 @@
 // Every game on the site. To add one: put its files in public/games/<id>/ (or give its web address), add it here,
 // and draw it a cover in Cover.tsx.
-export type Shelf = 'party' | 'two' | 'puzzle'
+export type Shelf = 'party' | 'small'
 
 export interface Game {
   id: string
@@ -15,8 +15,7 @@ export interface Game {
 
 export const SHELVES: { id: Shelf; title: string }[] = [
   { id: 'party', title: 'Party games' },
-  { id: 'two', title: 'One or two players' },
-  { id: 'puzzle', title: 'Puzzles' },
+  { id: 'small', title: 'For one or two' },
 ]
 
 export const GAMES: Game[] = [
@@ -61,7 +60,7 @@ export const GAMES: Game[] = [
     name: 'Triangle Game',
     about: 'Take turns coloring edges. First to finish a triangle in their color wins.',
     who: '2 players, one screen',
-    shelf: 'two',
+    shelf: 'small',
     link: '/games/triangle/',
     color: '#c43a2b',
   },
@@ -70,7 +69,7 @@ export const GAMES: Game[] = [
     name: 'Ten Hats Riddle',
     about: 'Ten people, ten numbered hats. Make sure one person guesses right.',
     who: '1 player',
-    shelf: 'puzzle',
+    shelf: 'small',
     link: 'https://ten-hats-riddle.netlify.app/',
     color: '#2467a8',
   },
@@ -79,7 +78,7 @@ export const GAMES: Game[] = [
     name: 'Borders Puzzle',
     about: 'Place the numbers 1 to 9 so every circle adds up.',
     who: '1 player',
-    shelf: 'puzzle',
+    shelf: 'small',
     link: '/games/borders/',
     computerOnly: true,
     color: '#3f7d3a',
