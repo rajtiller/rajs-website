@@ -59,6 +59,15 @@ const ART: Record<string, ReactNode> = {
       ))}
     </g>
   ),
+  squares: (
+    <g stroke="#6b3fa0" strokeWidth="2">
+      {[[78, 18, 48, '#fff'], [126, 18, 36, '#ffd54a'], [126, 54, 12, '#8fe3ff'], [138, 54, 24, '#ff9fb8'], [78, 66, 36, '#8fe3ff'], [114, 78, 24, '#fff'], [138, 78, 24, '#ffd54a'], [114, 66, 12, '#ff9fb8'], [126, 66, 12, '#fff']].map(
+        ([x, y, size, fill]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={size} height={size} fill={String(fill)} />
+        ),
+      )}
+    </g>
+  ),
   borders: (
     <>
       <g fill="#fff" fillOpacity=".12" stroke="#fff" strokeWidth="4">

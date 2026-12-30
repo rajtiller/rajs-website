@@ -9,7 +9,6 @@ export interface Game {
   who: string
   shelf: Shelf
   link: string // "/games/…" is on this site; anything else is another site
-  computerOnly?: boolean
   color: string
 }
 
@@ -80,11 +79,19 @@ export const GAMES: Game[] = [
     who: '1 player',
     shelf: 'small',
     link: '/games/borders/',
-    computerOnly: true,
     color: '#3f7d3a',
+  },
+  {
+    id: 'squares',
+    name: 'Square of Squares',
+    about: 'Fit 36 square pieces into one big square, with no gaps.',
+    who: '1 player',
+    shelf: 'small',
+    link: '/games/square-of-squares/',
+    color: '#6b3fa0',
   },
 ]
 
-export const COMING = ['Letter Rip', 'Last Ball', 'Arrow Bluff', 'Square of Squares']
+export const COMING = ['Letter Rip', 'Last Ball', 'Arrow Bluff']
 
 export const addressOf = (game: Game) => new URL(game.link, window.location.origin).href

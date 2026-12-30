@@ -32,10 +32,7 @@ export default function App() {
                     <span className="words">
                       <strong>{game.name}</strong>
                       <span>{game.about}</span>
-                      <small>
-                        {game.who}
-                        {game.computerOnly && ' · needs a computer'}
-                      </small>
+                      <small>{game.who}</small>
                     </span>
                   </a>
                   <button
