@@ -46,6 +46,15 @@ export const GAMES: Game[] = [
     color: '#1d4a4f',
   },
   {
+    id: 'last-ball',
+    name: 'Last Ball',
+    about: 'Secretly spread 10 balls over 10 baskets. One basket drops each round. Be the last with balls left.',
+    who: '2 to 6, each on a phone',
+    shelf: 'party',
+    link: 'https://last-ball.fly.dev',
+    color: '#a3402a',
+  },
+  {
     id: 'monikers',
     name: 'Monikers',
     about: 'Describe it, say one word, then act it out. Same cards every round.',
@@ -110,6 +119,6 @@ export const GAMES: Game[] = [
   },
 ]
 
-export const COMING = ['Last Ball']
+export const COMING: string[] = []
 
 export const addressOf = (game: Game) => new URL(game.link, window.location.origin).href
