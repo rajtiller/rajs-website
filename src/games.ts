@@ -55,6 +55,15 @@ export const GAMES: Game[] = [
     color: '#b8741a',
   },
   {
+    id: 'arrow-bluff',
+    name: 'Arrow Bluff',
+    about: 'Pass a card and say what it is, true or not. Get caught bluffing and you lose a life.',
+    who: '3 to 8, each on a phone, or against bots',
+    shelf: 'party',
+    link: 'https://arrow-bluff.fly.dev',
+    color: '#1b2350',
+  },
+  {
     id: 'three-rings',
     name: 'Three Rings',
     about: 'Work out the secret rule of each ring. One judge knows them all.',
@@ -101,6 +110,6 @@ export const GAMES: Game[] = [
   },
 ]
 
-export const COMING = ['Last Ball', 'Arrow Bluff']
+export const COMING = ['Last Ball']
 
 export const addressOf = (game: Game) => new URL(game.link, window.location.origin).href
