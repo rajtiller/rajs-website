@@ -1,2 +1,25 @@
-# Project-Name
-This is an example of a README file for a project. It should provide an overview of the project, how to set it up, and any other relevant information.
+# Raj's Games
+
+One page with all of Raj's games. Each has a QR code that opens it on a phone. The codes are made in the browser from the
+site's own address, so they keep working if the address changes.
+
+- `src/games.ts`: the list of games. Start here to add one.
+- `src/components/Cover.tsx`: the drawing on each box.
+- `public/games/`: the games that are hosted here. These are built copies; the code lives in its own repo.
+- `netlify/`: Monikers' phone joining (`/api/room`), copied from `monikers-v2`.
+
+| Folder | Copied from | How |
+| --- | --- | --- |
+| `monikers` | `monikers-v2` | `public/` as it is |
+| `three-rings` | `three-rings` | `index.html` and the cards PDF |
+| `triangle` | `triangle-games` with `docs/triangle-phone-fix.patch` | `vite build --base=./` |
+| `borders` | `BORDERS-PUZZLE`, branch `phone` (not on GitHub yet) | `vite build --base=./` |
+| `square-of-squares` | `square-of-squares-puzzle`, branch `phone` (not on GitHub yet) | `vite build --base=./` |
+
+## Run it
+
+`npm install`, then `npm run dev`. Joining Monikers by phone only works on Netlify (or with `netlify dev`).
+
+## Put it online
+
+Netlify reads `netlify.toml`, so there is nothing to fill in: import this repo and deploy.

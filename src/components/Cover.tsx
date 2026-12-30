@@ -1,0 +1,95 @@
+// A small drawing for each game, on its box color.
+import type { ReactNode } from 'react'
+
+const ART: Record<string, ReactNode> = {
+  balderdash: (
+    <>
+      {[34, 56, 78].map((y, i) => (
+        <g key={y}>
+          <rect x="60" y={y} width="120" height="15" rx="3" fill="#fff" opacity={i === 1 ? 1 : 0.35} />
+          <circle cx="44" cy={y + 7.5} r="6" fill="none" stroke="#fff" strokeWidth="2.5" />
+        </g>
+      ))}
+      <circle cx="44" cy="63.5" r="3" fill="#ffd54a" />
+      <path d="M68 63.5h62M138 63.5h30" stroke="#5b4bc4" strokeWidth="3" strokeLinecap="round" />
+    </>
+  ),
+  'line-drawing': (
+    <g fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round">
+      <path d="M36 30 78 96M58 22 32 74M182 28l24 60M168 100l36-18M150 22l30 12M40 100l28 4" opacity=".35" />
+      <path d="M88 92V58l32-26 32 26v34zM112 92V72h16v20" stroke="#ffd54a" strokeWidth="4" strokeLinejoin="round" />
+    </g>
+  ),
+  monikers: (
+    <>
+      <g fill="#fff">
+        <rect x="84" y="22" width="26" height="34" rx="3" transform="rotate(-18 97 39)" />
+        <rect x="108" y="16" width="26" height="36" rx="3" transform="rotate(4 121 34)" opacity=".85" />
+        <rect x="132" y="24" width="26" height="34" rx="3" transform="rotate(22 145 41)" />
+      </g>
+      <path d="M66 56h108c0 34-22 52-54 52S66 90 66 56z" fill="#3a2508" />
+      <path d="M62 56h116" stroke="#ffd54a" strokeWidth="6" strokeLinecap="round" />
+    </>
+  ),
+  'three-rings': (
+    <g fill="#fff" fillOpacity=".14" stroke="#fff" strokeWidth="5">
+      <circle cx="101" cy="48" r="30" />
+      <circle cx="139" cy="48" r="30" stroke="#ffd54a" />
+      <circle cx="120" cy="78" r="30" stroke="#8fe3ff" />
+    </g>
+  ),
+  triangle: (
+    <>
+      <path d="M72 96 96 56 120 96zM120 96l24-40 24 40zM96 56h48L120 16z" fill="none" stroke="#fff" strokeOpacity=".4" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M96 56h48l-24 40z" fill="#ffd54a" fillOpacity=".3" stroke="#ffd54a" strokeWidth="6" strokeLinejoin="round" />
+      {[[72, 96], [120, 96], [168, 96], [96, 56], [144, 56], [120, 16]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="6" fill="#fff" />
+      ))}
+    </>
+  ),
+  'ten-hats': (
+    <g fontFamily="inherit" fontWeight="800" fontSize="17" textAnchor="middle">
+      {[62, 120, 178].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x - 15} 74V40q15-9 30 0v34z`} fill="#fff" />
+          <rect x={x - 25} y="72" width="50" height="8" rx="4" fill="#fff" />
+          <rect x={x - 15} y="64" width="30" height="6" fill="#ffd54a" />
+          <text x={x} y="58" fill="#2467a8">{[7, '?', 3][i]}</text>
+        </g>
+      ))}
+    </g>
+  ),
+  squares: (
+    <g stroke="#6b3fa0" strokeWidth="2">
+      {[[78, 18, 48, '#fff'], [126, 18, 36, '#ffd54a'], [126, 54, 12, '#8fe3ff'], [138, 54, 24, '#ff9fb8'], [78, 66, 36, '#8fe3ff'], [114, 78, 24, '#fff'], [138, 78, 24, '#ffd54a'], [114, 66, 12, '#ff9fb8'], [126, 66, 12, '#fff']].map(
+        ([x, y, size, fill]) => (
+          <rect key={`${x}-${y}`} x={x} y={y} width={size} height={size} fill={String(fill)} />
+        ),
+      )}
+    </g>
+  ),
+  borders: (
+    <>
+      <g fill="#fff" fillOpacity=".12" stroke="#fff" strokeWidth="4">
+        <circle cx="92" cy="60" r="38" />
+        <circle cx="148" cy="60" r="38" />
+      </g>
+      <g fontFamily="inherit" fontWeight="800" fontSize="15" textAnchor="middle" fill="#234a20">
+        {[[76, 5], [120, 9], [164, 2]].map(([x, n]) => (
+          <g key={n}>
+            <circle cx={x} cy="60" r="13" fill="#ffd54a" />
+            <text x={x} y="65.5">{n}</text>
+          </g>
+        ))}
+      </g>
+    </>
+  ),
+}
+
+export default function Cover({ id }: { id: string }) {
+  return (
+    <svg className="cover" viewBox="0 0 240 120" aria-hidden="true">
+      {ART[id]}
+    </svg>
+  )
+}
