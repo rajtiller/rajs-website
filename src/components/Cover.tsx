@@ -20,6 +20,24 @@ const ART: Record<string, ReactNode> = {
       <path d="M88 92V58l32-26 32 26v34zM112 92V72h16v20" stroke="#ffd54a" strokeWidth="4" strokeLinejoin="round" />
     </g>
   ),
+  'letter-rip': (
+    <>
+      <path d="M52 20h136v72H52z" fill="#ffd94f" />
+      <path d="M86 92v18M120 92v18M154 92v18" stroke="#143539" strokeWidth="2" />
+      <g fill="#ffd94f">
+        <path d="M54 92h31v18H54zM155 92h31v18h-31z" />
+        <path d="M89 97h30v18H89z" transform="rotate(14 104 106)" />
+      </g>
+      <g fontFamily="inherit" fontWeight="800" textAnchor="middle" fill="#1f1a12">
+        <text x="120" y="66" fontSize="34">A–Z</text>
+        <g fontSize="13">
+          <text x="70" y="106">R</text>
+          <text x="104" y="111" transform="rotate(14 104 106)" fill="#d6361c">I</text>
+          <text x="170" y="106">P</text>
+        </g>
+      </g>
+    </>
+  ),
   monikers: (
     <>
       <g fill="#fff">
