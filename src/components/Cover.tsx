@@ -38,6 +38,19 @@ const ART: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  'last-ball': (
+    <>
+      {[[58, 42, 2], [120, 42, 1], [182, 62, 0]].map(([x, y, balls], i) => (
+        <g key={x} transform={i === 2 ? `rotate(16 ${x} ${y})` : undefined}>
+          {balls > 0 && <circle cx={x - (balls > 1 ? 9 : 0)} cy={y - 4} r="10" fill="#ffd54a" />}
+          {balls > 1 && <circle cx={x + 10} cy={y - 3} r="10" fill="#8fe3ff" />}
+          <path d={`M${x - 24} ${y}h48l-8 34h-32z`} fill="#fff" />
+          <path d={`M${x - 20} ${y + 12}h40M${x - 17} ${y + 23}h34`} stroke="#a3402a" strokeWidth="2.5" opacity=".45" />
+        </g>
+      ))}
+      <path d="M182 10v24M174 27l8 8 8-8" fill="none" stroke="#ffd54a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
   monikers: (
     <>
       <g fill="#fff">

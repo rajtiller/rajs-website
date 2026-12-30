@@ -48,9 +48,11 @@ export default function App() {
             </ul>
           </section>
         ))}
-        <p className="coming">
-          <strong>Not ready yet:</strong> {COMING.join(', ')}
-        </p>
+        {COMING.length > 0 && (
+          <p className="coming">
+            <strong>Not ready yet:</strong> {COMING.join(', ')}
+          </p>
+        )}
       </main>
       <CodeDialog shown={shown} onClose={() => setShown(null)} />
     </>
