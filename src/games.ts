@@ -37,6 +37,15 @@ export const GAMES: Game[] = [
     color: '#1f7a6b',
   },
   {
+    id: 'letter-rip',
+    name: 'Letter Rip',
+    about: 'Name something in the category before your time runs out. Every first letter works only once.',
+    who: '2 to 10, each on a phone',
+    shelf: 'party',
+    link: 'https://letter-rip-game.netlify.app',
+    color: '#1d4a4f',
+  },
+  {
     id: 'monikers',
     name: 'Monikers',
     about: 'Describe it, say one word, then act it out. Same cards every round.',
@@ -92,6 +101,6 @@ export const GAMES: Game[] = [
   },
 ]
 
-export const COMING = ['Letter Rip', 'Last Ball', 'Arrow Bluff']
+export const COMING = ['Last Ball', 'Arrow Bluff']
 
 export const addressOf = (game: Game) => new URL(game.link, window.location.origin).href
