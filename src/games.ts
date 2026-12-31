@@ -144,6 +144,33 @@ export const GAMES: Game[] = [
     link: '/games/distance/',
     color: '#34408f',
   },
+  {
+    id: 'chocolate',
+    name: 'Infinite Chocolate',
+    about: 'Cut a chocolate bar, rearrange it, and end up with extra. Can you spot the trick?',
+    who: '1 player, a few minutes a day',
+    shelf: 'small',
+    link: '/games/chocolate/',
+    color: '#6b3a22',
+  },
+  {
+    id: 'math-drill',
+    name: 'Flint',
+    about: 'Fast mental math against the clock. It finds your weak spots and drills them.',
+    who: '1 player',
+    shelf: 'small',
+    link: '/games/math-drill/',
+    color: '#b04a12',
+  },
+  {
+    id: 'shortcuts',
+    name: 'Keycraft',
+    about: 'Learn Mac and Windows keyboard shortcuts by using them in real situations.',
+    who: '1 player, on a computer',
+    shelf: 'small',
+    link: '/games/shortcuts/',
+    color: '#1d5b4c',
+  },
 ]
 
 export const COMING: string[] = []

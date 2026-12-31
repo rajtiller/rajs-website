@@ -160,6 +160,35 @@ const ART: Record<string, ReactNode> = {
       <path d="M76 96v-6M108 96v-6M140 96v-6M172 96v-6" stroke="#fff" strokeOpacity=".5" strokeWidth="4" />
     </>
   ),
+  chocolate: (
+    <>
+      <g fill="#c98a55" stroke="#4a2513" strokeWidth="2.5">
+        {[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((r) => <rect key={`${c}-${r}`} x={56 + c * 25} y={24 + r * 25} width="25" height="25" rx="3" />))}
+      </g>
+      <path d="M50 82 162 42" stroke="#fff" strokeWidth="4" strokeDasharray="7 7" strokeLinecap="round" />
+      <rect x="176" y="32" width="25" height="25" rx="3" fill="#ffd54a" transform="rotate(12 188 44)" />
+      <path d="M188 72v18M179 81h18" stroke="#ffd54a" strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  'math-drill': (
+    <>
+      <text x="104" y="74" fontFamily="inherit" fontWeight="800" fontSize="42" textAnchor="middle" fill="#fff">7×8</text>
+      <path d="M184 24 162 64h17l-7 32 26-42h-17z" fill="#ffd54a" />
+      <path d="M62 92h84" stroke="#fff" strokeOpacity=".4" strokeWidth="6" strokeLinecap="round" />
+      <path d="M62 92h50" stroke="#ffd54a" strokeWidth="6" strokeLinecap="round" />
+    </>
+  ),
+  shortcuts: (
+    <g fontFamily="inherit" fontWeight="800" textAnchor="middle" fill="#1d5b4c">
+      <rect x="48" y="38" width="66" height="50" rx="9" fill="#fff" fillOpacity=".5" />
+      <rect x="48" y="32" width="66" height="50" rx="9" fill="#fff" />
+      <text x="81" y="64" fontSize="20">Ctrl</text>
+      <path d="M127 57h14M134 50v14" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+      <rect x="154" y="42" width="50" height="46" rx="9" fill="#ffd54a" fillOpacity=".5" />
+      <rect x="154" y="38" width="50" height="46" rx="9" fill="#ffd54a" />
+      <text x="179" y="69" fontSize="24">Z</text>
+    </g>
+  ),
 }
 
 export default function Cover({ id }: { id: string }) {
