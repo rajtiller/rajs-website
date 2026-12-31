@@ -82,6 +82,15 @@ export const GAMES: Game[] = [
     color: '#c23f6d',
   },
   {
+    id: 'pocket-turn',
+    name: 'Pocket Turn',
+    about: 'Words, numbers and rules for talking games like Contact. Made for waiting in line.',
+    who: '2 or more, one phone',
+    shelf: 'party',
+    link: '/games/pocket-turn/',
+    color: '#0f6f8c',
+  },
+  {
     id: 'triangle',
     name: 'Triangle Game',
     about: 'Take turns coloring edges. First to finish a triangle in their color wins.',
@@ -116,6 +125,24 @@ export const GAMES: Game[] = [
     shelf: 'small',
     link: '/games/square-of-squares/',
     color: '#6b3fa0',
+  },
+  {
+    id: 'blackjack',
+    name: 'Blackjack Lab',
+    about: 'Write a small Python function that plays blackjack. See how close it gets to perfect.',
+    who: '1 player, best on a computer',
+    shelf: 'small',
+    link: '/games/blackjack/',
+    color: '#1d5c3a',
+  },
+  {
+    id: 'distance',
+    name: 'Distance',
+    about: 'Keep moving, earn money, buy speed. The further you go, the faster it grows.',
+    who: '1 player, a few minutes a day',
+    shelf: 'small',
+    link: '/games/distance/',
+    color: '#34408f',
   },
 ]
 

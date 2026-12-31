@@ -129,6 +129,37 @@ const ART: Record<string, ReactNode> = {
       </g>
     </>
   ),
+  'pocket-turn': (
+    <>
+      <rect x="92" y="14" width="56" height="94" rx="9" fill="#fff" />
+      <rect x="99" y="24" width="42" height="66" rx="3" fill="#0f6f8c" />
+      <circle cx="120" cy="99" r="4" fill="#0f6f8c" />
+      <path d="M108 48h24M108 58h16" stroke="#ffd54a" strokeWidth="5" strokeLinecap="round" />
+      <g fill="none" stroke="#ffd54a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M76 40a44 44 0 0 0 0 42M68 74l8 9 10-7" />
+        <path d="M164 82a44 44 0 0 0 0-42M172 48l-8-9-10 7" />
+      </g>
+    </>
+  ),
+  blackjack: (
+    <>
+      <rect x="62" y="22" width="50" height="72" rx="6" fill="#fff" transform="rotate(-9 87 58)" />
+      <rect x="96" y="22" width="50" height="72" rx="6" fill="#fff" transform="rotate(5 121 58)" />
+      <g fontFamily="inherit" fontWeight="800" textAnchor="middle">
+        <text x="76" y="52" fontSize="24" fill="#c0392b" transform="rotate(-9 87 58)">A</text>
+        <text x="121" y="68" fontSize="30" fill="#1d2b24" transform="rotate(5 121 58)">10</text>
+      </g>
+      <path d="M176 40l-14 18 14 18M192 40l14 18-14 18" fill="none" stroke="#ffd54a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  distance: (
+    <>
+      <path d="M44 20v76h156" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="4" strokeLinecap="round" />
+      <path d="M44 96C110 94 156 78 184 26" fill="none" stroke="#ffd54a" strokeWidth="6" strokeLinecap="round" />
+      <circle cx="184" cy="26" r="9" fill="#fff" />
+      <path d="M76 96v-6M108 96v-6M140 96v-6M172 96v-6" stroke="#fff" strokeOpacity=".5" strokeWidth="4" />
+    </>
+  ),
 }
 
 export default function Cover({ id }: { id: string }) {
