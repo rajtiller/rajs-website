@@ -91,6 +91,15 @@ export const GAMES: Game[] = [
     color: '#0f6f8c',
   },
   {
+    id: 'shoutlist',
+    name: 'Shoutlist',
+    about: 'Shout out the ten answers on the card before time runs out. The other team judges on a phone.',
+    who: '2 to 4 teams, each on a phone',
+    shelf: 'party',
+    link: 'https://raj-shoutlist.netlify.app',
+    color: '#4a2a7a',
+  },
+  {
     id: 'triangle',
     name: 'Triangle Game',
     about: 'Take turns coloring edges. First to finish a triangle in their color wins.',

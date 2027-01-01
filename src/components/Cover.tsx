@@ -170,6 +170,18 @@ const ART: Record<string, ReactNode> = {
       <path d="M188 72v18M179 81h18" stroke="#ffd54a" strokeWidth="5" strokeLinecap="round" />
     </>
   ),
+  shoutlist: (
+    <>
+      <path d="M40 52h16l44-22v60l-44-22H40z" fill="#ffd54a" />
+      <path d="M56 68l6 24h12l-5-24" fill="#ffd54a" />
+      <path d="M110 46q8 14 0 28M120 38q14 22 0 44" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+      {[28, 46, 64, 82].map((y, i) => (
+        <g key={y}>
+          <rect x="146" y={y} width="56" height="12" rx="3" fill={i === 1 ? '#3ddc97' : '#fff'} opacity={i === 1 ? 1 : 0.4} />
+        </g>
+      ))}
+    </>
+  ),
   'math-drill': (
     <>
       <text x="104" y="74" fontFamily="inherit" fontWeight="800" fontSize="42" textAnchor="middle" fill="#fff">7×8</text>
